@@ -194,8 +194,11 @@ async def process_request(request, handler):
 
 @web.middleware
 async def check_login_status(request: web.Request, handler):
-    # Skip authentication for specific paths
-    if request.path == '/login' or request.path.endswith('.css') or request.path.endswith('.css.map') or request.path.endswith('.js') or request.path.endswith('.ico'):
+    # Only skip authentication for actual static assets or the login page.
+    is_static = isinstance(request.match_info.route.resource, web.StaticResource)
+    if request.path == "/login" or (
+        is_static and request.path.endswith((".css", ".css.map", ".js", ".ico"))
+    ):
         return await handler(request)
 
     # Load the token if not already loaded

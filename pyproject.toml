@@ -1,7 +1,7 @@
 [project]
 name = "login"
 description = "A simple password to protect ComfyUI."
-version = "1.0.0"
+version = "1.0.1"
 license = "LICENSE"
 dependencies = ["aiohttp", "aiohttp_session[secure]", "Jinja2", "bcrypt", "pycryptodome"]
 
